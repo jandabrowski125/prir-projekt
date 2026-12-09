@@ -1,18 +1,34 @@
-"""Registry smoke tests — fill in during Phase 0."""
+"""Registry smoke tests."""
 
-import pytest
+from prir.backends.registry import BackendRegistry
+from prir.bootstrap import reset_defaults
+from prir.ops.registry import OperationRegistry
+from prir.selectors.registry import SelectorRegistry
 
 
-@pytest.mark.skip(reason="Phase 0: implement after register_defaults()")
+def setup_function() -> None:
+    reset_defaults()
+
+
 def test_operation_registry_create():
-    pass
+    assert OperationRegistry.names() == ["filter", "map", "reduce"]
+    assert OperationRegistry.create("map").name == "map"
+    assert OperationRegistry.create("reduce").name == "reduce"
+    assert OperationRegistry.create("filter").name == "filter"
 
 
-@pytest.mark.skip(reason="Phase 0: implement after register_defaults()")
 def test_backend_registry_create():
-    pass
+    names = BackendRegistry.names()
+    assert "cpu" in names
+    assert "mock_cpu" in names
+    assert "mock_gpu" in names
+    assert "omp" in names
+    assert "cuda" in names
+    assert BackendRegistry.create("cpu").name == "cpu"
+    assert BackendRegistry.create("mock_gpu").name == "mock_gpu"
 
 
-@pytest.mark.skip(reason="Phase 0: implement after register_defaults()")
 def test_selector_registry_create():
-    pass
+    assert "forced" in SelectorRegistry.names()
+    sel = SelectorRegistry.create("forced", backend_name="cpu")
+    assert sel.choose("map", 100) == "cpu"

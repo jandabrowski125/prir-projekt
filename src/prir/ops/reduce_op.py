@@ -1,10 +1,14 @@
-"""Reduce (sum) operation stub — Phase 0."""
+"""Reduce: sum of array."""
 
 from __future__ import annotations
 
 from typing import Any
 
+import numpy as np
+
+from prir.kernels_cpu import make_input, reduce_kernel
 from prir.ops.base import Operation
+from prir.types import DEFAULT_DTYPE, REDUCE_RTOL
 
 
 class ReduceOp(Operation):
@@ -13,13 +17,20 @@ class ReduceOp(Operation):
         return "reduce"
 
     def prepare_input(self, n: int, params: dict[str, Any] | None = None) -> Any:
-        raise NotImplementedError("Phase 0: implement ReduceOp.prepare_input")
+        params = params or {}
+        seed = int(params.get("seed", 0))
+        dtype = str(params.get("dtype", DEFAULT_DTYPE))
+        return make_input(n, seed=seed, dtype=dtype)
 
     def run(self, backend: Any, data: Any) -> Any:
-        raise NotImplementedError("Phase 0: implement ReduceOp.run")
+        return backend.reduce(data)
 
     def reference(self, data: Any) -> Any:
-        raise NotImplementedError("Phase 0: implement ReduceOp.reference")
+        return reduce_kernel(np.asarray(data))
 
     def verify(self, actual: Any, expected: Any) -> bool:
-        raise NotImplementedError("Phase 0: implement ReduceOp.verify")
+        a = float(actual)
+        e = float(expected)
+        if e == 0.0:
+            return abs(a - e) <= REDUCE_RTOL
+        return abs(a - e) / abs(e) <= REDUCE_RTOL

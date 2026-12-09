@@ -1,10 +1,13 @@
-"""Sequential CPU backend stub — Phase 0 (shared)."""
+"""Sequential CPU backend (NumPy)."""
 
 from __future__ import annotations
 
 from typing import Any
 
+import numpy as np
+
 from prir.backends.base import ComputeBackend
+from prir.kernels_cpu import filter_kernel, map_kernel, reduce_kernel
 
 
 class SequentialBackend(ComputeBackend):
@@ -13,10 +16,10 @@ class SequentialBackend(ComputeBackend):
         return "cpu"
 
     def map(self, data: Any) -> Any:
-        raise NotImplementedError("Phase 0: implement SequentialBackend.map")
+        return map_kernel(np.asarray(data))
 
     def reduce(self, data: Any) -> Any:
-        raise NotImplementedError("Phase 0: implement SequentialBackend.reduce")
+        return reduce_kernel(np.asarray(data))
 
     def filter(self, data: Any, threshold: float) -> Any:
-        raise NotImplementedError("Phase 0: implement SequentialBackend.filter")
+        return filter_kernel(np.asarray(data), threshold)

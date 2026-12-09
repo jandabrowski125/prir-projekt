@@ -1,4 +1,4 @@
-"""Operation registry / factory — Phase 0."""
+"""Operation registry / factory."""
 
 from __future__ import annotations
 
@@ -31,5 +31,10 @@ class OperationRegistry:
 
 
 def register_defaults() -> None:
-    """Wire MapOp / ReduceOp / FilterOp — call from package init in Phase 0."""
-    raise NotImplementedError("Phase 0: register default operations")
+    from prir.ops.filter_op import FilterOp
+    from prir.ops.map_op import MapOp
+    from prir.ops.reduce_op import ReduceOp
+
+    OperationRegistry.register("map", MapOp)
+    OperationRegistry.register("reduce", ReduceOp)
+    OperationRegistry.register("filter", FilterOp)

@@ -1,10 +1,11 @@
-"""ComputeBackend ABC — implement contract in Phase 0."""
+"""ComputeBackend ABC."""
 
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
 from typing import Any, Callable
 
+from prir.runtime.timing import timer_ms
 from prir.types import TimingMode
 
 
@@ -40,6 +41,10 @@ class ComputeBackend(ABC):
         self,
         fn: Callable[[], Any],
         timing_mode: TimingMode = TimingMode.TRANSFER,
+        n: int | None = None,
     ) -> tuple[Any, float]:
-        """Return (result, time_ms). Implement timing helper in Phase 0."""
-        raise NotImplementedError("Phase 0: implement ComputeBackend.timed_call")
+        """Return (result, time_ms). ``n`` is used by mock backends for synthetic timing."""
+        del timing_mode, n  # sequential/cpu path: wall clock only
+        with timer_ms() as elapsed:
+            result = fn()
+        return result, elapsed[0]
