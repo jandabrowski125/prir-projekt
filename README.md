@@ -44,7 +44,15 @@ python -m prir.cli --op map --n 1000 --mode cpu --log results/run.csv
 python -m prir.cli --op filter --n 5000 --mode mock_gpu --threshold 0.0
 ```
 
-`auto` / `auto-ml` / real `omp` / `cuda` execution land on later tracks (`SelectorNotReady` / `BackendNotReady` until then).
+`auto` / `auto-ml` / `cuda` land on later tracks (`SelectorNotReady` / `BackendNotReady` until then).
+
+### OpenMP (Track A1)
+
+```bash
+pip install -e ".[dev,omp]"
+python -m prir.cli --op map --n 1048576 --mode omp --threads 4 --log results/run.csv
+python scripts/omp_thread_sweep.py --log results/omp_thread_sweep.csv
+```
 
 ## Contract checklist (Phase 0)
 

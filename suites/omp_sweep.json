@@ -1,0 +1,12 @@
+{
+  "description": "Sample sizes for OpenMP vs CPU checks. Prefer scripts/omp_thread_sweep.py for full profitability.",
+  "calib_phase": "omp_sweep",
+  "jobs": [
+    {"op": "map", "n": 65536, "mode": "cpu"},
+    {"op": "map", "n": 65536, "mode": "omp", "threads": 4},
+    {"op": "reduce", "n": 65536, "mode": "cpu"},
+    {"op": "reduce", "n": 65536, "mode": "omp", "threads": 4},
+    {"op": "filter", "n": 65536, "mode": "cpu", "params": {"threshold": 0.0}},
+    {"op": "filter", "n": 65536, "mode": "omp", "threads": 4, "params": {"threshold": 0.0}}
+  ]
+}
