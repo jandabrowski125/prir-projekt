@@ -39,6 +39,6 @@ def register_defaults() -> None:
     BackendRegistry.register("cpu", SequentialBackend)
     BackendRegistry.register("mock_cpu", mock_cpu_factory)
     BackendRegistry.register("mock_gpu", mock_gpu_factory)
-    # Optional stubs — raise BackendNotReady on use until Person 1 implements them.
     BackendRegistry.register("omp", OpenMPBackend)
+    # CUDA stub — raises BackendNotReady on use until Track A2.
     BackendRegistry.register("cuda", CudaBackend)
